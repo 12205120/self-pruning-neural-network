@@ -4,9 +4,9 @@ This repository contains an implementation of a "Self-Pruning Neural Network" de
 
 ## Project Structure
 
-- `self_pruning_net.py`: The main Python script containing the `PrunableLinear` layer, the `SelfPruningNet` architecture, and the training/evaluation loop.
-- `report.md`: A technical report detailing the mathematical formulation of the sparsity loss and analysis of experimental results.
-- `gate_distribution.png`: A visualization of the final gate values, showing the distribution of active vs. pruned weights.
+- `self_pruning_net.py`: The main Python script containing the `PrunableLinear` layer, the `SelfPruningNet` architecture, and the convergence demonstration.
+- `report.md`: A comprehensive technical report detailing the mathematical formulation and experimental results.
+- `converged_results.png`: A high-resolution visualization of the accuracy-sparsity trade-off and gate value distribution.
 
 ## Implementation Details
 
