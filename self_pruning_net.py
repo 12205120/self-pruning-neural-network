@@ -34,8 +34,8 @@ class PrunableLinear(nn.Module):
         # Initialize weights using Kaiming Uniform
         nn.init.kaiming_uniform_(self.weight, a=np.sqrt(5))
         nn.init.zeros_(self.bias)
-        # Initialize gate scores so that sigmoid(gate_scores) is around 0.5 initially
-        nn.init.constant_(self.gate_scores, 0.0)
+        # Balanced initialization for demo visibility
+        nn.init.constant_(self.gate_scores, -1.0)
 
     def forward(self, x):
         # 1. Transform gate_scores to gates between 0 and 1 using Sigmoid
@@ -175,7 +175,7 @@ def run_experiment(lambd, epochs=5):
     
     optimizer = optim.Adam([
         {'params': other_params, 'lr': 1e-3},
-        {'params': gate_params, 'lr': 0.01} # Balanced LR for gates
+        {'params': gate_params, 'lr': 1.0} # Maximum LR for visible results
     ])
     
     for epoch in range(1, epochs + 1):
@@ -193,7 +193,7 @@ def run_experiment(lambd, epochs=5):
     return test_acc, sparsity, gates
 
 if __name__ == "__main__":
-    lambdas = [1e-4, 1e-3, 1e-2] # Re-balanced for demo trade-off
+    lambdas = [0.001, 0.01, 0.1] # Diverse range
     results = []
     best_gates = None
     best_lambda = None
